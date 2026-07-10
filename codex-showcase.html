@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A visual introduction to Codex." />
+    <title>CODEX — Build with momentum</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+      :root { --ink: #ebefff; --muted: #aab4d5; --navy: #07112b; --violet: #8b5cf6; --cyan: #4de5ff; --line: rgba(194, 207, 255, .15); }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; overflow-x: hidden; color: var(--ink); background: var(--navy); font-family: Manrope, Arial, sans-serif; }
+      .noise { position: fixed; inset: 0; pointer-events: none; opacity: .035; z-index: 5; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E"); }
+      .orb { position: absolute; width: 38rem; height: 38rem; border-radius: 50%; filter: blur(90px); opacity: .33; pointer-events: none; }
+      .orb.a { background: #7447ff; top: -12rem; left: -18rem; } .orb.b { background: #00b8d9; top: 36rem; right: -22rem; }
+      .wrap { width: min(1120px, calc(100% - 3rem)); margin: auto; position: relative; }
+      nav { display: flex; align-items: center; justify-content: space-between; padding: 1.7rem 0; }
+      .brand { display: flex; gap: .65rem; align-items: center; font-weight: 800; letter-spacing: .13em; font-size: .9rem; }
+      .brand-mark { display: grid; place-items: center; width: 29px; height: 29px; border: 1px solid #8aefff; border-radius: 9px; color: #8aefff; font-family: 'DM Mono'; font-weight: 500; }
+      .status { display: flex; gap: .5rem; align-items: center; color: var(--muted); font: .72rem 'DM Mono'; }
+      .dot { width: .52rem; height: .52rem; border-radius: 50%; background: #58f3c3; box-shadow: 0 0 13px #58f3c3; }
+      .hero { min-height: 78vh; display: grid; align-content: center; padding: 5rem 0 7rem; }
+      .eyebrow { color: #8aefff; font: .76rem 'DM Mono'; letter-spacing: .13em; text-transform: uppercase; }
+      h1 { max-width: 900px; margin: 1.3rem 0 1.6rem; font-size: clamp(4.3rem, 13vw, 10rem); line-height: .82; letter-spacing: -.09em; font-weight: 800; background: linear-gradient(135deg, #fff 22%, #b8b5ff 58%, #6fe7ff); -webkit-background-clip: text; color: transparent; }
+      .hero p { max-width: 580px; color: var(--muted); font-size: clamp(1rem, 2.4vw, 1.25rem); line-height: 1.75; }
+      .scroll { display: flex; align-items: center; gap: .7rem; margin-top: 3rem; color: #bac4e5; font: .72rem 'DM Mono'; text-transform: uppercase; letter-spacing: .1em; }
+      .scroll i { display: block; width: 35px; height: 54px; border: 1px solid #7c88b2; border-radius: 25px; position: relative; } .scroll i::after { content: ''; position: absolute; width: 4px; height: 9px; border-radius: 4px; background: var(--cyan); left: 14px; top: 9px; animation: wheel 1.7s infinite; }
+      section { padding: 7rem 0; border-top: 1px solid var(--line); }
+      .section-title { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; margin-bottom: 3.6rem; }
+      h2 { margin: 0; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -.06em; line-height: 1; } .section-title p { margin: 0; color: var(--muted); line-height: 1.8; max-width: 560px; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .card { min-height: 290px; padding: 1.6rem; border: 1px solid var(--line); border-radius: 22px; background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025)); transition: transform .4s ease, border-color .4s ease, background .4s ease; }
+      .card:hover { transform: translateY(-9px); border-color: rgba(104,231,255,.52); background: linear-gradient(145deg, rgba(132,93,255,.2), rgba(20,195,255,.08)); }
+      .icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; color: #d7f8ff; font-size: 1.45rem; background: linear-gradient(135deg, #6645e9, #138ac0); box-shadow: 0 10px 28px rgba(55,124,255,.28); }
+      .card h3 { margin: 2.5rem 0 .7rem; font-size: 1.2rem; } .card p { margin: 0; color: var(--muted); line-height: 1.7; font-size: .92rem; }
+      .statement { padding: 8.5rem 0; text-align: center; } .statement p { color: #8aefff; font: .75rem 'DM Mono'; letter-spacing: .13em; text-transform: uppercase; } .statement h2 { max-width: 840px; margin: 1.4rem auto 0; font-size: clamp(2.7rem, 7vw, 5.7rem); }
+      footer { padding: 2rem 0 3.5rem; color: #8994b8; border-top: 1px solid var(--line); font: .73rem 'DM Mono'; }
+      .reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.75,.25,1); } .reveal.visible { opacity: 1; transform: translateY(0); }
+      @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 25% { opacity: 1; } 70% { opacity: 0; transform: translateY(21px); } 100% { opacity: 0; } }
+      @media (max-width: 720px) { .wrap { width: min(100% - 2rem, 1120px); } .hero { min-height: 72vh; } .section-title { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } .card { min-height: 230px; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="noise"></div><div class="orb a"></div><div class="orb b"></div>
+    <div class="wrap">
+      <nav><div class="brand"><span class="brand-mark">C</span> CODEX</div><div class="status"><span class="dot"></span> Ready to create</div></nav>
+      <main class="hero reveal"><span class="eyebrow">Your thinking, amplified</span><h1>CODEX</h1><p>Codex is an intelligent creative partner that helps turn your ideas into working software—faster, clearer, and with more room for the work that matters.</p><div class="scroll"><i></i> Discover what’s possible</div></main>
+      <section>
+        <div class="section-title reveal"><h2>From idea<br>to impact.</h2><p>Whether you are exploring a spark of an idea or shaping a serious project, Codex works alongside you: understanding context, handling the details, and helping you stay in flow.</p></div>
+        <div class="grid">
+          <article class="card reveal"><div class="icon">✦</div><h3>Move with momentum</h3><p>Turn rough thoughts into useful starting points quickly, so your energy stays focused on solving the interesting parts.</p></article>
+          <article class="card reveal"><div class="icon">⌘</div><h3>Build with confidence</h3><p>Get thoughtful help across your project—from focused improvements to larger features—without losing sight of your goals.</p></article>
+          <article class="card reveal"><div class="icon">↗</div><h3>Learn as you create</h3><p>See clear explanations and practical choices along the way. Every project becomes an opportunity to grow your craft.</p></article>
+        </div>
+      </section>
+      <section class="statement reveal"><p>Creativity meets capability</p><h2>Make the next thing feel inevitable.</h2></section>
+      <footer>CODEX / A brighter way to build</footer>
+    </div>
+    <script>
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }), { threshold: .14 });
+      document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    </script>
+  </body>
+</html>
